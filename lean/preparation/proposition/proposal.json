@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A graph is regular if all its vertices have the same degree. It is biconnected if it is connected and remains connected after any single vertex is deleted.",
+      "id": "eligible-graphs",
+      "lean_fragment": "  let eligible (v : ℕ) (G : SimpleGraph (Fin v)) : Prop :=\n    G.Connected ∧\n      (∀ a : Fin v, (G.induce ({a}ᶜ : Set (Fin v))).Connected) ∧\n      (∃ d : ℕ, ∀ a : Fin v, Nat.card { b : Fin v // G.Adj a b } = d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A matching is a set of pairwise vertex-disjoint edges.",
+      "id": "matching-count",
+      "lean_fragment": "  let matchingCount (v : ℕ) (G : SimpleGraph (Fin v)) (i : ℕ) : ℕ :=\n    Nat.card { M : SimpleGraph (Fin v) //\n      (∀ a b : Fin v, M.Adj a b → G.Adj a b) ∧\n      (∀ a b c : Fin v, M.Adj a b → M.Adj a c → b = c) ∧\n      Nat.card { e : Sym2 (Fin v) // e ∈ M.edgeSet } = i }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\Delta^k\\ln\\!\\bigl(i!(n-i)!\\,N_G(i)\\bigr)>0\n\\qquad\\text{for some integers }k\\ge 2,\\ i\\ge 0,\\ i+k\\le \\nu(G),\n$$\nwhere $n=\\lfloor v/2\\rfloor$, $N_G(i)$ is the number of $i$-edge matchings, and $\\nu(G)$ is the matching number. The conjecture is that",
+      "id": "equation-two-violation",
+      "lean_fragment": "  let violates (v : ℕ) (G : SimpleGraph (Fin v)) : Prop :=\n    ∃ k i : ℕ, 2 ≤ k ∧ 0 < matchingCount v G (i + k) ∧\n      0 < (fwdDiff 1)^[k]\n        (fun j : ℕ =>\n          Real.log ((j.factorial * (v / 2 - j).factorial * matchingCount v G j : ℕ) : ℝ))\n        i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $v\\ge 3$, let $\\mathcal G_v$ be the set of isomorphism classes of regular biconnected simple graphs on $v$ vertices. Let $\\mathcal B_v\\subseteq\\mathcal G_v$ consist of the classes whose representatives $G$ satisfy\n$$\n\\Delta^k\\ln\\!\\bigl(i!(n-i)!\\,N_G(i)\\bigr)>0\n\\qquad\\text{for some integers }k\\ge 2,\\ i\\ge 0,\\ i+k\\le \\nu(G),\n$$",
+      "id": "isomorphism-class-counts",
+      "lean_fragment": "  let orbit (v : ℕ) (G : SimpleGraph (Fin v)) : Set (SimpleGraph (Fin v)) :=\n    { H | ∃ e : Fin v ≃ Fin v, ∀ a b : Fin v, G.Adj a b ↔ H.Adj (e a) (e b) }\n  let total (v : ℕ) : ℕ :=\n    Nat.card { C : Set (SimpleGraph (Fin v)) //\n      ∃ G : SimpleGraph (Fin v), eligible v G ∧ orbit v G = C }\n  let bad (v : ℕ) : ℕ :=\n    Nat.card { C : Set (SimpleGraph (Fin v)) //\n      ∃ G : SimpleGraph (Fin v), eligible v G ∧ violates v G ∧ orbit v G = C }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The complete graph shows that $\\mathcal G_v$ is nonempty for every $v\\ge 3$.",
+      "id": "positive-denominator",
+      "lean_fragment": "  let total (v : ℕ) : ℕ :=\n    Nat.card { C : Set (SimpleGraph (Fin v)) //\n      ∃ G : SimpleGraph (Fin v), eligible v G ∧ orbit v G = C }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\lim_{v\\to\\infty}\\frac{|\\mathcal B_v|}{|\\mathcal G_v|}=0.\n$$",
+      "id": "frequency-limit",
+      "lean_fragment": "  ∀ ε : ℝ, 0 < ε → ∃ V : ℕ, 3 ≤ V ∧\n    ∀ v : ℕ, V ≤ v → (bad v : ℝ) / (total v : ℝ) < ε",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-17bc14f14661e3b287a87ba123cf6a58817dd2f1",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition counts isomorphism classes with equal weight, specifies the positive support of the matching counts, and expresses the limiting fraction through an eventual bound for every positive tolerance.",
+      "credit": "Paolo Butera, Paul Federbush and Mario Pernici posed the asymptotic conjecture. They credit Heilmann and Lieb with the inequality that establishes the second-order case.",
+      "motivation": "The authors observed violations of the factorial-normalized dimer bounds among regular biconnected graphs. They conjectured that the proportion of graph classes with any admissible violation vanishes as the number of vertices grows.",
+      "statement": "For each integer $v\\ge 3$, let $\\mathcal G_v$ be the set of isomorphism classes of regular biconnected simple graphs on $v$ vertices. Let $\\mathcal B_v\\subseteq\\mathcal G_v$ consist of the classes whose representatives $G$ satisfy\n$$\n\\Delta^k\\ln\\!\\bigl(i!(n-i)!\\,N_G(i)\\bigr)>0\n\\qquad\\text{for some integers }k\\ge 2,\\ i\\ge 0,\\ i+k\\le \\nu(G),\n$$\nwhere $n=\\lfloor v/2\\rfloor$, $N_G(i)$ is the number of $i$-edge matchings, and $\\nu(G)$ is the matching number. The conjecture is that\n$$\n\\lim_{v\\to\\infty}\\frac{|\\mathcal B_v|}{|\\mathcal G_v|}=0.\n$$",
+      "title": "Vanishing frequency of dimer bound violations on regular biconnected graphs"
+    },
+    "zh": {
+      "contribution": "冻结命题按图同构类等权计数，用匹配数的正值范围限定前向差分的指标，并要求违例比例最终小于任意给定的正误差。",
+      "credit": "Paolo Butera、Paul Federbush 和 Mario Pernici 在论文中提出这项渐近猜想。原作者将确立二阶情形的不等式归功于海尔曼和利布。",
+      "motivation": "原作者在正则双连通图中观察到阶乘归一化的二聚体界出现违例。他们猜想，随着顶点数增大，至少有一处允许指标出现违例的图同构类所占比例趋于零。",
+      "statement": "对每个整数 $v\\ge 3$，令 $\\mathcal G_v$ 为具有 $v$ 个顶点的正则双连通简单图的同构类集合。令 $\\mathcal B_v\\subseteq\\mathcal G_v$ 由代表图 $G$ 满足下述条件的同构类组成：\n$$\n\\Delta^k\\ln\\!\\bigl(i!(n-i)!\\,N_G(i)\\bigr)>0\n\\qquad\\text{对某些整数 }k\\ge 2,\\ i\\ge 0,\\ i+k\\le \\nu(G).\n$$\n其中 $n=\\lfloor v/2\\rfloor$，$N_G(i)$ 为含 $i$ 条边的匹配数，$\\nu(G)$ 为最大匹配的边数。猜想断言\n$$\n\\lim_{v\\to\\infty}\\frac{|\\mathcal B_v|}{|\\mathcal G_v|}=0.\n$$",
+      "title": "正则双连通图中阶乘归一化二聚体界的违例比例趋于零"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-065941-DFF9-VanishingDimerBoundViolationsOnRegularBiconnectedGraphs",
+  "review_scope": {
+    "boundary_cases": "The complete graph is eligible starting with three vertices. The difference may end at the maximum matching index, and all earlier inputs in that difference then have positive counts.",
+    "correspondence": {
+      "conclusion": "For every positive tolerance, the violation fraction among the eligible graph classes at each sufficiently large vertex count is strictly below that tolerance.",
+      "correspondence": "Relabelling orbits count distinct graph classes. Positivity of the final matching count exactly captures the upper matching-index cutoff.",
+      "definitions": "The logarithm in Equation Two uses the matching count multiplied by the factorials of the matching index and its complement in half the vertex count rounded down. The difference has step one.",
+      "hypotheses": "Graphs are finite, simple, regular and biconnected. The difference order starts at two and the difference uses only positive matching counts.",
+      "reviewer": "site-review-CVzsGA8gZa96whkuA-b3rL_fC4TpULwKNskp3E6BctI",
+      "scope": "All eligible degrees and both bipartiteness types are included. The enumeration and tables support counting graph classes with equal weight.",
+      "source_statement": "On page nine, the authors conjecture that the frequency of violations of Equation Two among large regular biconnected graphs tends to zero with the vertex count."
+    },
+    "dependencies": "The target uses Mathlib graph, cardinality, factorial, natural logarithm and forward difference definitions. The second-order result is credited in the mathematical context.",
+    "domains": "Vertex counts and difference indices are natural. Matchings are finite sets of unordered edges. Logarithms and class fractions are real.",
+    "nonvacuity": "The complete graph supplies an eligible orbit at every included size. The allowance of finite violations agrees with the data in the source.",
+    "preparer": "site-publication-17bc14f14661e3b287a87ba123cf6a58817dd2f1",
+    "reviewer": "site-review-CVzsGA8gZa96whkuA-b3rL_fC4TpULwKNskp3E6BctI",
+    "source_sha256": "446adfea098c7acfb29ab9b8ff4347c0a47e2d4de3f4e609abfa3f4cc6b3eead",
+    "target_digest": "f7c0e708bb62ff8a552fae7653a4a17948dd8d2a39e63802eeab369d0eea12a9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paolo Butera",
+      "Paul Federbush",
+      "Mario Pernici"
+    ],
+    "locator": "ArXiv version, page nine, Section Three, subsection B, in the paragraph beginning with the second-order case of the Heilmann–Lieb inequality. Section One, page two, defines Equation Two. Section Four describes the graph enumeration on page ten and reports violation counts in Table Fourteen on page fifteen.",
+    "path": "README.md",
+    "prior_credit": "Butera, Federbush and Pernici posed the limit conjecture. They credit Heilmann and Lieb with the second-order inequality, which holds for arbitrary graphs.",
+    "revision": "17bc14f14661e3b287a87ba123cf6a58817dd2f1",
+    "sha256": "446adfea098c7acfb29ab9b8ff4347c0a47e2d4de3f4e609abfa3f4cc6b3eead"
+  },
+  "source_digest": "446adfea098c7acfb29ab9b8ff4347c0a47e2d4de3f4e609abfa3f4cc6b3eead",
+  "sources": {
+    "README.md": {
+      "sha256": "446adfea098c7acfb29ab9b8ff4347c0a47e2d4de3f4e609abfa3f4cc6b3eead"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let eligible (v : ℕ) (G : SimpleGraph (Fin v)) : Prop :=\n    G.Connected ∧\n      (∀ a : Fin v, (G.induce ({a}ᶜ : Set (Fin v))).Connected) ∧\n      (∃ d : ℕ, ∀ a : Fin v, Nat.card { b : Fin v // G.Adj a b } = d)\n  let matchingCount (v : ℕ) (G : SimpleGraph (Fin v)) (i : ℕ) : ℕ :=\n    Nat.card { M : SimpleGraph (Fin v) //\n      (∀ a b : Fin v, M.Adj a b → G.Adj a b) ∧\n      (∀ a b c : Fin v, M.Adj a b → M.Adj a c → b = c) ∧\n      Nat.card { e : Sym2 (Fin v) // e ∈ M.edgeSet } = i }\n  let violates (v : ℕ) (G : SimpleGraph (Fin v)) : Prop :=\n    ∃ k i : ℕ, 2 ≤ k ∧ 0 < matchingCount v G (i + k) ∧\n      0 < (fwdDiff 1)^[k]\n        (fun j : ℕ =>\n          Real.log ((j.factorial * (v / 2 - j).factorial * matchingCount v G j : ℕ) : ℝ))\n        i\n  let orbit (v : ℕ) (G : SimpleGraph (Fin v)) : Set (SimpleGraph (Fin v)) :=\n    { H | ∃ e : Fin v ≃ Fin v, ∀ a b : Fin v, G.Adj a b ↔ H.Adj (e a) (e b) }\n  let total (v : ℕ) : ℕ :=\n    Nat.card { C : Set (SimpleGraph (Fin v)) //\n      ∃ G : SimpleGraph (Fin v), eligible v G ∧ orbit v G = C }\n  let bad (v : ℕ) : ℕ :=\n    Nat.card { C : Set (SimpleGraph (Fin v)) //\n      ∃ G : SimpleGraph (Fin v), eligible v G ∧ violates v G ∧ orbit v G = C }\n  ∀ ε : ℝ, 0 < ε → ∃ V : ℕ, 3 ≤ V ∧\n    ∀ v : ℕ, V ≤ v → (bad v : ℝ) / (total v : ℝ) < ε\n",
+    "state": "preparing",
+    "target_digest": "f7c0e708bb62ff8a552fae7653a4a17948dd8d2a39e63802eeab369d0eea12a9"
+  },
+  "target_id": "proposition"
+}

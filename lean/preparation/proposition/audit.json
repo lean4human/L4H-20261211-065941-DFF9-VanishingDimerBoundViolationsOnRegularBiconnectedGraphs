@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At three vertices the complete graph remains connected after a deletion. Both parities are included above this threshold.",
+      "clause": "eligible-graphs",
+      "conclusion": "This predicate selects the regular biconnected simple graphs on the prescribed finite vertex set.",
+      "definitions": "Simple graph adjacency is symmetric and loopless. A neighbor count gives the degree, and a singleton complement gives the surviving vertex set.",
+      "dependencies": "The predicate uses finite cardinality, simple graph adjacency, graph induction, and graph connectedness.",
+      "hypotheses": "The graph and each induced graph obtained by deleting one vertex must be connected. The limiting statement applies to sizes at least three.",
+      "nonvacuity": "For every size at least three the complete graph is regular and remains connected after a deletion.",
+      "quantifiers": "Each graph has its own common degree. Every individual vertex must satisfy the deletion condition.",
+      "scope_and_credit": "Page nine names the regular biconnected graphs, and the authors specify in Section Four that the tested graphs are simple.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subgraph gives one zero-edge matching. A matching of positive size uses twice as many vertices as edges.",
+      "clause": "matching-count",
+      "conclusion": "Cardinality of the unordered edge set gives the matching size. Each matching set contributes exactly one subgraph.",
+      "definitions": "A spanning subgraph with maximum degree at most one corresponds uniquely to its matching edge set. Unmatched vertices are isolated.",
+      "dependencies": "The representation uses simple subgraphs, unordered pairs of vertices, and the cardinality of a finite subtype.",
+      "hypotheses": "Each subgraph edge must lie in the input graph, and a vertex with two adjacent neighbors must have those neighbors equal.",
+      "nonvacuity": "A maximum matching exists in the finite edge set, and taking subsets realizes every smaller size including zero.",
+      "quantifiers": "For each graph and natural matching size the count ranges over all qualifying subgraphs on the same vertex set.",
+      "scope_and_credit": "The authors define the dimer configuration count on page five and the maximum matching size on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last index may equal the matching number. It can be at most the floor of half the vertex count, so natural subtraction computes the required factorial index.",
+      "clause": "equation-two-violation",
+      "conclusion": "A strictly positive difference violates the original nonpositive inequality. A zero difference satisfies that inequality.",
+      "definitions": "The unit forward difference is iterated over the natural log of the product of the index factorial, the complementary factorial, and the matching count.",
+      "dependencies": "This clause uses the finite matching count, natural factorial, natural division by two, and the Mathlib forward difference of a real-valued function.",
+      "hypotheses": "Positivity at the last index is equivalent to the matching cutoff. Submatchings ensure positivity of all preceding terms in the difference stencil.",
+      "nonvacuity": "An admissible second-order stencil exists whenever the graph has a matching of size two. The frequency conjecture also covers higher admissible orders.",
+      "quantifiers": "A violation requires some natural order at least two and some natural start index such that their sum is a realizable matching size.",
+      "scope_and_credit": "The original authors generalize the factorial-normalized second-order bound. They credit Heilmann and Lieb for the established second-order case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both bipartite and nonbipartite graphs are included when eligible. Multiple violating indices and different automorphism orders leave each class weight at one.",
+      "clause": "isomorphism-class-counts",
+      "conclusion": "Counting the distinct orbits gives the class-weighted numerator and denominator of the frequency stated in the manuscript.",
+      "definitions": "An orbit is the set of graphs related to a given graph by an adjacency-preserving relabelling. Isomorphic representatives give equal orbits.",
+      "dependencies": "The counts use finite simple graphs and bijections of their underlying finite vertex type. The orbit definitions require no choice of a canonical representative.",
+      "hypotheses": "Relabelling preserves adjacency, connectivity, matching counts, and all degrees. Eligibility and the violation test therefore descend to the orbit.",
+      "nonvacuity": "There are finitely many graph classes at each fixed size. The complete graph provides an eligible class for every included size.",
+      "quantifiers": "For each vertex count the denominator includes all eligible classes. The numerator includes each eligible class with a representative exhibiting some admissible violation.",
+      "scope_and_credit": "Systematic enumeration on page ten and the number of graphs and violations in Tables Fourteen and Seventeen support the equal-weight class interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the smallest included size, removal of one vertex leaves two adjacent vertices. Every larger size has the same nonemptiness argument.",
+      "clause": "positive-denominator",
+      "conclusion": "This single orbit makes the finite cardinality positive and the real quotient a genuine fraction at every included size.",
+      "definitions": "The denominator is the cardinality of the type of distinct orbits with at least one eligible representative.",
+      "dependencies": "The argument uses graph eligibility, the orbit count, and connectedness for a complete graph having at least two vertices.",
+      "hypotheses": "All distinct vertices of a complete graph are adjacent. The graph is regular and connected before and after any required deletion.",
+      "nonvacuity": "The existence of an eligible complete graph orbit is independent of whether any eligible graph in that size violates the bound.",
+      "quantifiers": "For each vertex count of at least three the complete graph at that size supplies a particular orbit.",
+      "scope_and_credit": "The manuscript’s complete graph remark makes explicit a nonemptiness fact implicit in the authors’ frequency conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The threshold works for sizes of both parities. The conclusion allows a positive fraction at any fixed finite collection of sizes.",
+      "clause": "frequency-limit",
+      "conclusion": "The conclusion asserts vanishing frequency of any admissible Equation Two violation among eligible graph classes as the vertex count tends to infinity.",
+      "definitions": "The real quotient of the two counts is nonnegative. A strict eventual upper bound for each positive tolerance expresses convergence to zero.",
+      "dependencies": "The quantified limit uses both finite class counts and the positivity of the denominator. No additional probability space is required.",
+      "hypotheses": "The denominator is positive on the full domain of interest. Increasing a threshold to three preserves any valid eventual bound.",
+      "nonvacuity": "Complete graphs supply a positive denominator at each tail size, so the quantified inequality concerns an actual fraction.",
+      "quantifiers": "For every positive real tolerance there exists a natural threshold at least three. Every vertex size at or above that threshold satisfies the inequality.",
+      "scope_and_credit": "Butera, Federbush and Pernici pose this frequency limit on page nine as a separate conjecture from the infinite-lattice coefficient bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "94c396a7f3d60835e4375aa050ff6cf264ce5bd819d3dcf6a0dc3038407626e5",
+  "repository": "lean4human/L4H-20261211-065941-DFF9-VanishingDimerBoundViolationsOnRegularBiconnectedGraphs",
+  "reviewer_operation": "site-review-CVzsGA8gZa96whkuA-b3rL_fC4TpULwKNskp3E6BctI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The second conjecture in the page-nine paragraph explicitly concerns the frequency of violations of Equation Two for large regular biconnected graphs. Page two defines the factorial normalization, pages two and five describe matchings and their support, and page six gives the logarithmic bound on its matching domain. The enumeration on page ten and graph counts in Tables Fourteen and Seventeen support the equal-weight class convention. The six clauses together cover graph eligibility, matching counts, the admissible strict violation event, the two class counts, the positive denominator and the threshold form of the limit. The infinite-lattice coefficient conjecture in the same paragraph has a separate conclusion.",
+  "source_digest": "446adfea098c7acfb29ab9b8ff4347c0a47e2d4de3f4e609abfa3f4cc6b3eead",
+  "target_id": "proposition"
+}
