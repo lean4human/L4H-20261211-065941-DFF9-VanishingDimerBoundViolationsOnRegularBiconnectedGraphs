@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-065941-DFF9-VanishingDimerBoundViolationsOnRegularBiconnectedGraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $v\\ge 3$, let $\\mathcal G_v$ be the set of isomorphism classes of regular biconnected simple graphs on $v$ vertices. Let $\\mathcal B_v\\subseteq\\mathcal G_v$ consist of the classes whose representatives $G$ satisfy\n$$\n\\Delta^k\\ln\\!\\bigl(i!(n-i)!\\,N_G(i)\\bigr)>0\n\\qquad\\text{for some integers }k\\ge 2,\\ i\\ge 0,\\ i+k\\le \\nu(G),\n$$\nwhere $n=\\lfloor v/2\\rfloor$, $N_G(i)$ is the number of $i$-edge matchings, and $\\nu(G)$ is the matching number. The conjecture is that\n$$\n\\lim_{v\\to\\infty}\\frac{|\\mathcal B_v|}{|\\mathcal G_v|}=0.\n$$",
+          "title": "Vanishing frequency of dimer bound violations on regular biconnected graphs",
+          "value": "The conjecture asks whether almost all regular biconnected graphs satisfy the factorial-normalized matching bounds at every admissible order and position as the number of vertices grows."
+        },
+        "zh": {
+          "statement": "对每个整数 $v\\ge 3$，令 $\\mathcal G_v$ 为具有 $v$ 个顶点的正则双连通简单图的同构类集合。令 $\\mathcal B_v\\subseteq\\mathcal G_v$ 由代表图 $G$ 满足下述条件的同构类组成：\n$$\n\\Delta^k\\ln\\!\\bigl(i!(n-i)!\\,N_G(i)\\bigr)>0\n\\qquad\\text{对某些整数 }k\\ge 2,\\ i\\ge 0,\\ i+k\\le \\nu(G).\n$$\n其中 $n=\\lfloor v/2\\rfloor$，$N_G(i)$ 为含 $i$ 条边的匹配数，$\\nu(G)$ 为最大匹配的边数。猜想断言\n$$\n\\lim_{v\\to\\infty}\\frac{|\\mathcal B_v|}{|\\mathcal G_v|}=0.\n$$",
+          "title": "正则双连通图中阶乘归一化二聚体界的违例比例趋于零",
+          "value": "这一猜想询问，随着顶点数增大，在所有允许的阶数和指标上均满足阶乘归一化匹配数界的正则双连通图，是否占据趋于一的比例。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paolo Butera",
+          "Paul Federbush",
+          "Mario Pernici"
+        ],
+        "locator": "ArXiv version, page nine, Section Three, subsection B, in the paragraph beginning with the second-order case of the Heilmann–Lieb inequality. Section One, page two, defines Equation Two. Section Four describes the graph enumeration on page ten and reports violation counts in Table Fourteen on page fifteen.",
+        "path": "README.md",
+        "prior_credit": "Butera, Federbush and Pernici posed the limit conjecture. They credit Heilmann and Lieb with the second-order inequality, which holds for arbitrary graphs.",
+        "revision": "17bc14f14661e3b287a87ba123cf6a58817dd2f1",
+        "sha256": "446adfea098c7acfb29ab9b8ff4347c0a47e2d4de3f4e609abfa3f4cc6b3eead"
+      },
+      "state": "preparing",
+      "target_digest": "f7c0e708bb62ff8a552fae7653a4a17948dd8d2a39e63802eeab369d0eea12a9"
+    }
+  }
 }
