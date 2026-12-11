@@ -24,6 +24,30 @@
           "value": "这一猜想询问，随着顶点数增大，在所有允许的阶数和指标上均满足阶乘归一化匹配数界的正则双连通图，是否占据趋于一的比例。"
         }
       },
+      "review": {
+        "boundary_cases": "The complete graph is eligible starting with three vertices. The difference may end at the maximum matching index, and all earlier inputs in that difference then have positive counts.",
+        "correspondence": {
+          "conclusion": "For every positive tolerance, the violation fraction among the eligible graph classes at each sufficiently large vertex count is strictly below that tolerance.",
+          "correspondence": "Relabelling orbits count distinct graph classes. Positivity of the final matching count exactly captures the upper matching-index cutoff.",
+          "definitions": "The logarithm in Equation Two uses the matching count multiplied by the factorials of the matching index and its complement in half the vertex count rounded down. The difference has step one.",
+          "hypotheses": "Graphs are finite, simple, regular and biconnected. The difference order starts at two and the difference uses only positive matching counts.",
+          "reviewer": "site-review-CVzsGA8gZa96whkuA-b3rL_fC4TpULwKNskp3E6BctI",
+          "scope": "All eligible degrees and both bipartiteness types are included. The enumeration and tables support counting graph classes with equal weight.",
+          "source_statement": "On page nine, the authors conjecture that the frequency of violations of Equation Two among large regular biconnected graphs tends to zero with the vertex count."
+        },
+        "dependencies": "The target uses Mathlib graph, cardinality, factorial, natural logarithm and forward difference definitions. The second-order result is credited in the mathematical context.",
+        "domains": "Vertex counts and difference indices are natural. Matchings are finite sets of unordered edges. Logarithms and class fractions are real.",
+        "evidence": {
+          "audit_sha256": "345ab6ed7fee553d99420d36386a2081b7c5c527514677badffb0f2a1927bd66",
+          "owner_pull_request": 1,
+          "proposal_sha256": "94c396a7f3d60835e4375aa050ff6cf264ce5bd819d3dcf6a0dc3038407626e5"
+        },
+        "nonvacuity": "The complete graph supplies an eligible orbit at every included size. The allowance of finite violations agrees with the data in the source.",
+        "preparer": "site-publication-17bc14f14661e3b287a87ba123cf6a58817dd2f1",
+        "reviewer": "site-review-CVzsGA8gZa96whkuA-b3rL_fC4TpULwKNskp3E6BctI",
+        "source_sha256": "446adfea098c7acfb29ab9b8ff4347c0a47e2d4de3f4e609abfa3f4cc6b3eead",
+        "target_digest": "f7c0e708bb62ff8a552fae7653a4a17948dd8d2a39e63802eeab369d0eea12a9"
+      },
       "source": {
         "authors": [
           "Paolo Butera",
@@ -36,7 +60,7 @@
         "revision": "17bc14f14661e3b287a87ba123cf6a58817dd2f1",
         "sha256": "446adfea098c7acfb29ab9b8ff4347c0a47e2d4de3f4e609abfa3f4cc6b3eead"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f7c0e708bb62ff8a552fae7653a4a17948dd8d2a39e63802eeab369d0eea12a9"
     }
   }
